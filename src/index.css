@@ -1,0 +1,377 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #0b0b0c;
+  --bg-alt: #141416;
+  --fg: #f4f4f3;
+  --fg-muted: #9a9a9f;
+  --accent: #e8e6e1;
+  --border: #242427;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2.5rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav--transparent {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.nav__brand {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.nav__links {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.95rem;
+}
+
+.nav__links a {
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.nav__links a:hover {
+  opacity: 1;
+}
+
+main {
+  min-height: 100vh;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0.7;
+}
+
+/* ---------- Stretched name ---------- */
+
+.name-section {
+  padding: 5rem 0 6rem;
+  text-align: center;
+}
+
+.stretched-name {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4vw;
+  margin: 0;
+  font-size: clamp(2rem, 11vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.name-section__subtitle {
+  margin-top: 1.5rem;
+  color: var(--fg-muted);
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Projects list ---------- */
+
+.projects-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem 8rem;
+}
+
+.projects-section__heading {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--fg-muted);
+  margin-bottom: 2rem;
+}
+
+.project-list__item {
+  border-top: 1px solid var(--border);
+}
+
+.project-list__item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.project-list__link {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem 0;
+  transition: opacity 0.2s ease;
+}
+
+.project-list__link:hover {
+  opacity: 0.8;
+}
+
+.project-list__image {
+  flex: 0 0 220px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+
+.project-list__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-list__text h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.project-list__affiliation {
+  display: inline-block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg-muted);
+  margin-bottom: 0.6rem;
+}
+
+.project-list__text p {
+  margin: 0;
+  color: var(--fg-muted);
+  max-width: 55ch;
+  line-height: 1.5;
+}
+
+/* ---------- Image fallback ---------- */
+
+.img-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-alt);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ---------- Project detail ---------- */
+
+.project-detail {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 7rem 2rem 6rem;
+}
+
+.project-detail__back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+.project-detail__header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.project-detail__affiliation {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+.project-detail__hero {
+  margin: 2.5rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.project-detail__hero img,
+.project-detail__hero .img-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-detail__body h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--fg-muted);
+  margin-bottom: 1rem;
+}
+
+.project-detail__body p {
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin-bottom: 1.3rem;
+}
+
+.project-detail__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.project-detail__gallery img,
+.project-detail__gallery .img-fallback {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.project-detail__video {
+  margin-top: 2rem;
+}
+
+.project-detail__video video {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* ---------- About ---------- */
+
+.about {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 8rem 2rem 6rem;
+}
+
+.about h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 2.5rem;
+}
+
+.about__body p {
+  line-height: 1.75;
+  font-size: 1.1rem;
+  color: var(--fg-muted);
+  margin-bottom: 1.4rem;
+}
+
+.about__signoff {
+  color: var(--fg) !important;
+  margin-top: 2rem;
+}
+
+.about__contact {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .project-list__link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .project-list__image {
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .project-detail__gallery {
+    grid-template-columns: 1fr;
+  }
+}
