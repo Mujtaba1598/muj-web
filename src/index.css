@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
   --bg: #0b0b0c;
@@ -12,6 +12,10 @@
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -65,18 +69,22 @@ img {
 }
 
 .nav__brand {
-  font-weight: 800;
+  font-weight: 900;
+  font-size: 1.3rem;
   letter-spacing: 0.05em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
 .nav__links {
   display: flex;
-  gap: 2rem;
-  font-size: 0.95rem;
+  gap: 2.5rem;
+  font-size: 1.15rem;
 }
 
 .nav__links a {
-  opacity: 0.85;
+  font-weight: 700;
+  opacity: 0.95;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
   transition: opacity 0.2s ease;
 }
 
@@ -92,7 +100,9 @@ main {
 
 .hero {
   position: relative;
-  height: 100vh;
+  /* hero.mp4 is natively 1920x1080 (16:9 = 56.25vw tall); tie height to width like
+     the about banner does, instead of a fixed 100vh that crops the video's sides. */
+  height: clamp(420px, 56.25vw, 100vh);
   width: 100%;
   overflow: hidden;
   background: #000;
@@ -112,49 +122,79 @@ main {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.55) 100%);
 }
 
-.hero__scroll-hint {
+/* ---------- Stretched name (outlined cutout over video) ---------- */
+
+.hero__name {
   position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--fg);
-  opacity: 0.7;
-}
-
-/* ---------- Stretched name ---------- */
-
-.name-section {
-  padding: 5rem 0 6rem;
-  text-align: center;
+  left: 0;
+  right: 0;
+  bottom: 14%;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 0 0 4vw;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .stretched-name {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  padding: 0 4vw;
   margin: 0;
-  font-size: clamp(2rem, 11vw, 9rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  /* sized directly off viewport width. (An earlier version tied this to the hero's
+     own height via container query units, but the hero's height gets capped at
+     100vh on most normal desktop windows well before the window gets very wide —
+     so the text plateaued immediately and never visibly grew with window width.
+     Plain vw scaling keeps it growing continuously as the window widens.) */
+  font-size: clamp(5rem, 16vw, 32rem);
+  font-weight: 900;
+  letter-spacing: 0.01em;
   line-height: 1;
   white-space: nowrap;
 }
 
-.name-section__subtitle {
-  margin-top: 1.5rem;
-  color: var(--fg-muted);
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
+.stretched-name__letter {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 3px rgba(244, 244, 243, 0.92);
+  text-stroke: 3px rgba(244, 244, 243, 0.92);
+  opacity: 0;
+  animation: letter-pop 12s ease-in-out infinite;
+}
+
+/* All 12 letters are staggered copies of this same cycle (see STAGGER in
+   StretchedName.jsx). The hold (4%-50%) is deliberately long relative to the
+   stagger spread so the full word sits fully visible together for several
+   seconds — only a brief cascade at the very start/end is ever partial. */
+@keyframes letter-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.6);
+  }
+  2.5% {
+    opacity: 1;
+    transform: translateY(0) scale(1.1);
+  }
+  4% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  52% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.6);
+  }
 }
 
 /* ---------- Projects list ---------- */
 
 .projects-section {
-  max-width: 1100px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 2rem 2.5rem 8rem;
 }
@@ -178,9 +218,13 @@ main {
 .project-list__link {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
-  padding: 2rem 0;
+  gap: 4rem;
+  padding: 5rem 0;
   transition: opacity 0.2s ease;
+}
+
+.project-list__item:nth-child(even) .project-list__link {
+  flex-direction: row-reverse;
 }
 
 .project-list__link:hover {
@@ -188,39 +232,45 @@ main {
 }
 
 .project-list__image {
-  flex: 0 0 220px;
-  aspect-ratio: 16 / 10;
+  flex: 1 1 50%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--bg-alt);
 }
 
 .project-list__image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+
+.project-list__text {
+  flex: 1 1 50%;
 }
 
 .project-list__text h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 2.1rem;
   font-weight: 700;
+  line-height: 1.15;
 }
 
 .project-list__affiliation {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--fg-muted);
-  margin-bottom: 0.6rem;
+  margin-bottom: 1rem;
 }
 
 .project-list__text p {
   margin: 0;
   color: var(--fg-muted);
-  max-width: 55ch;
-  line-height: 1.5;
+  max-width: 48ch;
+  font-size: 1.1rem;
+  line-height: 1.6;
 }
 
 /* ---------- Image fallback ---------- */
@@ -244,7 +294,7 @@ main {
 /* ---------- Project detail ---------- */
 
 .project-detail {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 7rem 2rem 6rem;
 }
@@ -272,14 +322,15 @@ main {
   margin: 2.5rem 0;
   border-radius: 8px;
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-alt);
 }
 
 .project-detail__hero img,
 .project-detail__hero .img-fallback {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .project-detail__body h2 {
@@ -299,7 +350,7 @@ main {
 .project-detail__gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
@@ -307,30 +358,95 @@ main {
 .project-detail__gallery .img-fallback {
   aspect-ratio: 4 / 3;
   width: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--bg-alt);
   border-radius: 6px;
 }
 
-.project-detail__video {
+.project-detail__videos {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   margin-top: 2rem;
 }
 
 .project-detail__video video {
   width: 100%;
   border-radius: 6px;
+  background: #000;
+}
+
+.project-detail__video-label {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+.project-detail__video--pending .img-fallback {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.project-detail__video--drive iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 6px;
 }
 
 /* ---------- About ---------- */
 
 .about {
-  max-width: 700px;
+  max-width: 2200px;
   margin: 0 auto;
-  padding: 8rem 2rem 6rem;
+  padding: 0 2rem 6rem;
 }
 
-.about h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  margin-bottom: 2.5rem;
+.about__banner {
+  position: relative;
+  width: 100%;
+  height: clamp(500px, 68vw, 880px);
+  overflow: hidden;
+  border-radius: 16px;
+  margin-bottom: 4rem;
+}
+
+.about__banner img,
+.about__banner .img-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about__banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.about__banner-title {
+  position: absolute;
+  left: 2.5rem;
+  bottom: 2rem;
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.75rem, 8vw, 5rem);
+}
+
+.about__layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.about__body {
+  flex: 0 0 700px;
+  max-width: 700px;
 }
 
 .about__body p {
@@ -340,35 +456,113 @@ main {
   margin-bottom: 1.4rem;
 }
 
-.about__signoff {
-  color: var(--fg) !important;
-  margin-top: 2rem;
+.about__images {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 0 0 680px;
+}
+
+.about__image img,
+.about__image .img-fallback {
+  width: 680px;
+  height: 680px;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
 .about__contact {
   display: flex;
+  justify-content: center;
   gap: 2rem;
-  margin-top: 3rem;
+  max-width: 700px;
+  margin: 3rem auto 0;
   padding-top: 2rem;
   border-top: 1px solid var(--border);
 }
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 640px) {
-  .nav {
-    padding: 1.25rem 1.5rem;
-  }
-
-  .project-list__link {
+@media (max-width: 860px) {
+  .project-list__link,
+  .project-list__item:nth-child(even) .project-list__link {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 1.5rem;
+    padding: 3rem 0;
   }
 
   .project-list__image {
     flex-basis: auto;
     width: 100%;
+  }
+
+  .project-list__text p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 2100px) {
+  .about__layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about__body {
+    flex-basis: auto;
+    width: 100%;
+    order: 2;
+  }
+
+  .about__images {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-basis: auto;
+    width: 100%;
+    max-width: 700px;
+    gap: 1.25rem;
+  }
+
+  .about__images--left {
+    order: 1;
+  }
+
+  .about__images--right {
+    order: 3;
+  }
+
+  .about__image img,
+  .about__image .img-fallback {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__image img,
+  .about__image .img-fallback {
+    width: 160px;
+    height: 160px;
+  }
+
+  .about__banner-title {
+    left: 1.25rem;
+    bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .hero__name {
+    bottom: 10%;
+  }
+
+  .stretched-name {
+    font-size: clamp(3rem, 16vw, 11rem);
   }
 
   .project-detail__gallery {

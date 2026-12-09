@@ -13,7 +13,7 @@ export default function Image({ src, alt, className = '' }) {
 
   return (
     <img
-      src={src}
+      src={encodeURI(src)}
       alt={alt}
       className={className}
       loading="lazy"

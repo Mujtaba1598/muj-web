@@ -1,46 +1,71 @@
+import Image from '../components/Image'
+
+const aboutImages = [
+  { src: '/images/about/1.JPG', alt: 'Accepting the Hans Georg Näder Digital O&P Care Award at AOPA 2026' },
+  { src: '/images/about/2.JPG', alt: 'Receiving a Team Robocon programming head award' },
+]
+
+const leftImages = aboutImages.filter((_, index) => index % 2 === 0)
+const rightImages = aboutImages.filter((_, index) => index % 2 === 1)
+
+function ImageColumn({ images, side }) {
+  return (
+    <div className={`about__images about__images--${side}`}>
+      {images.map((image) => (
+        <div className="about__image" key={image.src}>
+          <Image src={image.src} alt={image.alt} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function About() {
   return (
     <article className="about">
-      <h1>About Me</h1>
+      <div className="about__banner">
+        <Image src="/images/about/background.JPG" alt="Mujtaba with Team Robocon MJCET" />
+        <div className="about__banner-overlay" />
+        <h1 className="about__banner-title">About Me</h1>
+      </div>
 
-      <div className="about__body">
-        <p>
-          Hi there! I'm Mujtaba Khan, a curious engineer driven by problem-solving and
-          robotics. I'm pursuing a master's degree in Robotics Engineering at the
-          University of Michigan, Ann Arbor. My interests lie in robotics, AI, and
-          machine learning, and I'm looking to build a career in the field of robotics.
-        </p>
-        <p>
-          I've always been drawn to frugal innovation — finding inventive answers to
-          hard problems with limited resources. Working on research projects that
-          required independent initiative helped me build the ability to learn new
-          concepts on my own and apply them in practice.
-        </p>
-        <p>
-          During my undergraduate studies, I worked on electromyography (EMG) and its
-          applications across several different settings. That work led me to my
-          current role as a research assistant at the Bio-Machine Intelligence Lab,
-          where I study how grip strength relates to muscle activation.
-        </p>
-        <p>
-          I've also contributed to a study on how car crashes affect neck muscles,
-          collecting EMG data that informed the research.
-        </p>
-        <p>
-          My core skills are programming and problem-solving, backed by a working
-          grasp of machine vision, deep learning, and embedded systems. I'd welcome the
-          chance to contribute to a team's research — feel free to reach out if you'd
-          like to collaborate.
-        </p>
-        <p className="about__signoff">
-          Sincerely,
-          <br />
-          Mujtaba Khan
-        </p>
+      <div className="about__layout">
+        <ImageColumn images={leftImages} side="left" />
+
+        <div className="about__body">
+          <p>
+            Hi, I'm Mujtaba. I build the systems that let people control prosthetic arms
+            with their muscles.
+          </p>
+          <p>
+            I'm a Systems Engineer at Coapt (Hanger), where I work on the EMG pattern
+            recognition and calibration systems that people use to control their
+            myoelectric prostheses every day. Our team's work recently earned the Hans
+            Georg Näder Digital O&P Care Award at AOPA 2026. Before that, I earned my
+            master's in Robotics at the University of Michigan, where I worked on
+            decoding individual finger movements from implanted nerve interfaces.
+          </p>
+          <p>
+            I got hooked on EMG as an undergrad building exoskeletons from scratch, and
+            I've been working on ways to turn muscle signals into movement ever since. I
+            also work with 3DP4ME, which brings prosthetics to people in underserved
+            communities.
+          </p>
+          <p>
+            The goal: prostheses that feel like your own, and that actually reach the
+            people who need them.
+          </p>
+          <p>
+            When I'm not staring at EMG signals, you'll probably find me bouldering or
+            snowboarding. Want to collaborate or just talk prosthetics? Get in touch.
+          </p>
+        </div>
+
+        <ImageColumn images={rightImages} side="right" />
       </div>
 
       <div className="about__contact">
-        <a href="mailto:khataba@umich.edu">khataba@umich.edu</a>
+        <a href="mailto:mujtaba.khan1598@gmail.com">mujtaba.khan1598@gmail.com</a>
         <a href="https://www.linkedin.com/in/mujtaba-khan-271246183/" target="_blank" rel="noreferrer">
           LinkedIn
         </a>

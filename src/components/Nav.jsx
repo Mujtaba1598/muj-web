@@ -1,8 +1,27 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 export default function Nav() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const isHome = pathname === '/'
+
+  const handleHomeClick = (e) => {
+    e.preventDefault()
+    if (isHome) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else {
+      navigate('/')
+    }
+  }
+
+  const handleProjectsClick = (e) => {
+    e.preventDefault()
+    if (isHome) {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      navigate('/#projects')
+    }
+  }
 
   return (
     <header className={`nav ${isHome ? 'nav--transparent' : ''}`}>
@@ -10,9 +29,13 @@ export default function Nav() {
         MK
       </Link>
       <nav className="nav__links">
-        <Link to="/#projects">Projects</Link>
+        <a href="/" onClick={handleHomeClick}>
+          Home
+        </a>
+        <a href="/#projects" onClick={handleProjectsClick}>
+          Projects
+        </a>
         <Link to="/about">About</Link>
-        <a href="mailto:khataba@umich.edu">Contact</a>
       </nav>
     </header>
   )
